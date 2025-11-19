@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/warranty_claim_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+
+services:
+  vehicle-service:
+    url: ${VEHICLE_SERVICE_URL}
+
+logging:
+  level:
+    root: INFO
+    com.evwarranty.warrantyclaim: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
+
+# Production-specific settings
+server:
+  error:
+    include-stacktrace: never
+    include-exception: false

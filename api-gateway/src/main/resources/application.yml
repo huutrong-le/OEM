@@ -1,0 +1,59 @@
+# Chạy trên cổng 8080 (cổng chính mà Next.js sẽ gọi)
+server:
+  port: 8080
+
+# Tên của service này
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # === Route cho Service Xác thực (User-Role-Service) ===
+        # Mọi request đến /api/auth/** sẽ được chuyển đến user-role-service
+        - id: user-role-service-auth
+          uri: lb://user-role-service  # "lb" = Load Balancer (dùng Eureka)
+          predicates:
+            - Path=/api/auth/**
+
+        # === Route cho Service Quản lý User (User-Role-Service) ===
+        # Mọi request đến /api/users/** cũng chuyển đến user-role-service
+        # Route này sẽ được bộ lọc JWT bên dưới bảo vệ
+        - id: user-role-service-users
+          uri: lb://user-role-service
+          predicates:
+            - Path=/api/users/**
+
+        - id: user-role-service-roles
+          uri: lb://user-role-service
+          predicates:
+            - Path=/api/roles/**
+
+        # (Trong tương lai, bạn sẽ thêm các route khác ở đây)
+        # - id: vehicle-service
+        #   uri: lb://vehicle-service
+        #   predicates:
+        #     - Path=/api/vehicles/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]': # Áp dụng cho mọi đường dẫn
+            allowed-origins: "http://localhost:3000" # Địa chỉ của Next.js
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: true
+
+# Địa chỉ của Eureka Server
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+# Cấu hình JWT (Dùng CHUNG secret với User-Role-Service)
+jwt:
+  secret: VGhpc0lzQTY0Q2hhcmFjdGVyTG9uZ1NlY3JldEtleUZvckhTNTEyQW5kSXRNdXN0QmVLZXB0U2VjdXJlMTIzNA==

@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/warranty_claim_db
+    username: postgres
+    password: postgres
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+
+services:
+  vehicle-service:
+    url: http://localhost:8081
+
+logging:
+  level:
+    com.evwarranty.warrantyclaim: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.amqp: DEBUG
+    feign: DEBUG
+
+# Development-specific settings
+server:
+  error:
+    include-stacktrace: always
