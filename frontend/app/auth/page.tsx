@@ -35,8 +35,11 @@ export default function AuthPage() {
     e.preventDefault(); 
     setMessage("");
 
+    console.log("Đang gọi API:", `${API_URL}/api/auth/login`);
+    console.log("Username:", loginUsername, "Password:", loginPassword);
+
     try {
-      const res = await fetch(`${API_URL}/auth/login`, {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -45,8 +48,12 @@ export default function AuthPage() {
         }),
       });
 
+      console.log("Response status:", res.status);
+      console.log("Response ok:", res.ok);
+
       if (res.ok) {
         const data = await res.json();
+        console.log("Data từ server:", data);
 
         if (!data?.accessToken) {
           setMessage("Đăng nhập thất bại: server không trả accessToken.");
@@ -67,9 +74,11 @@ export default function AuthPage() {
 
       } else {
         const err = await res.json().catch(() => ({}));
+        console.log("Lỗi từ server:", err);
         setMessage(`Đăng nhập thất bại: ${err.message ?? "Vui lòng thử lại."}`);
       }
     } catch (error) {
+      console.error("Lỗi kết nối:", error);
       setMessage("Không thể kết nối đến server.");
     }
   };
@@ -80,7 +89,7 @@ export default function AuthPage() {
     setMessage("");
 
     try {
-      const res = await fetch(`${API_URL}/auth/register`, {
+      const res = await fetch(`${API_URL}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

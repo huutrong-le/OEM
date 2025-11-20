@@ -29,12 +29,6 @@ spring:
           predicates:
             - Path=/api/roles/**
 
-        # (Trong tương lai, bạn sẽ thêm các route khác ở đây)
-        # - id: vehicle-service
-        #   uri: lb://vehicle-service
-        #   predicates:
-        #     - Path=/api/vehicles/**
-
       globalcors:
         cors-configurations:
           '[/**]': # Áp dụng cho mọi đường dẫn
@@ -47,6 +41,11 @@ spring:
               - OPTIONS
             allowed-headers: "*"
             allow-credentials: true
+        # (Trong tương lai, bạn sẽ thêm các route khác ở đây)
+        # - id: vehicle-service
+        #   uri: lb://vehicle-service
+        #   predicates:
+        #     - Path=/api/vehicles/**
 
 # Địa chỉ của Eureka Server
 eureka:

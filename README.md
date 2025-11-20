@@ -1,45 +1,45 @@
-"OEM EV Warranty Management System
-Electric vehicle warranty management software from the manufacturer"
+# XD-PhanMenHuongDoiTuong
+OEM EV Warranty Management System Phần mềm quản lý bảo hành xe điện từ hãng
 
 Actors:
 "SC Staff
 SC Technican
 EVM Staff
 Admin"
-"1. Functions for Service Center (SC Staff, SC Technican)
-a. Manage vehicle & customer records
-+ Register vehicle by VIN.
-+ Attach serial number of spare parts installed on vehicle.
-+ Save service & warranty history.
-  b. Process warranty requests
-+ Create warranty claim to send to manufacturer.
-+ Attach inspection report, images, diagnostic information.
-+ Track request status (sent – ​​pending – accepted – processed).
-  c. Perform warranty
-+ Receive spare parts from manufacturer.
-+ Manage repair/replacement progress.
-+ Update warranty results and handover vehicle.
-  d. Implement campaigns from manufacturer (Recall/Service Campaigns)
-+ Receive list of vehicles subject to recall/Service Campaigns.
-+ Send notifications to customers when the vehicle is in the campaign → Manage appointments → Perform processing → Report results to the manufacturer.
-  e. Internal management
-+ Assign technicians to handle each warranty case.
-+ Track processing time & efficiency.
-+ Store warranty records for inspection and reporting."
-  "2. Functions for Vehicle Manufacturers (EVM Staff, Admin)
-  a. Product & spare parts management
-+ EV parts database (battery, motor, BMS, inverter, charger, spare parts...).
-+ Attach spare parts serial number to vehicle (VIN).
-+ Manage warranty policy (term, scope, conditions).
-  b. Warranty claim management
-+ Receive & approve requests from service center.
-+ Track claim status: receive → verify → process → complete.
-+ Manage warranty costs (paid by the manufacturer).
-+ Create & manage recall/service campaign.
-  c. Warranty spare parts supply chain
-+ Manage spare parts inventory for warranty.
-+ Allocate spare parts to service center.
-+ Spare parts shortage warning.
-  d. Report & analysis
-+ Statistics on quantity and failure rate by model/spare parts/region area.
-+ AI analyzes common fault causes and predicts future warranty costs."
+"1. Chức năng cho Trung tâm dịch vụ (SC Staff, SC Technican)
+a. Quản lý hồ sơ xe & khách hàng
++ Đăng ký xe theo VIN.
++ Gắn số seri phụ tùng lắp trên xe.
++ Lưu lịch sử dịch vụ & bảo hành.
+b. Xử lý yêu cầu bảo hành
++ Tạo yêu cầu bảo hành (warranty claim) gửi lên hãng.
++ Đính kèm báo cáo kiểm tra, hình ảnh, thông tin chẩn đoán.
++ Theo dõi trạng thái yêu cầu (đã gửi – chờ duyệt – được chấp nhận – đã xử lý).
+c. Thực hiện bảo hành
++ Nhận phụ tùng từ hãng.
++ Quản lý tiến độ sửa chữa/thay thế phụ tùng.
++ Cập nhật kết quả bảo hành và bàn giao xe.
+d. Thực hiện chiến dịch từ hãng (Recall/Service Campaigns)
++ Nhận danh sách xe thuộc diện recall/Service Campaigns.
++ Gửi thông báo cho khách hàng khi xe thuộc diện chiến dịch → Quản lý lịch hẹn → Thực hiện xử lý→ Báo cáo kết quả về hãng.
+e. Quản lý nội bộ
++ Phân công kỹ thuật viên xử lý từng case bảo hành.
++ Theo dõi thời gian & hiệu suất xử lý.
++ Lưu trữ hồ sơ bảo hành phục vụ kiểm tra và báo cáo."
+"2. Chức năng cho Hãng sản xuất xe (EVM Staff, Admin)
+a. Quản lý sản phẩm & phụ tùng
++ Cơ sở dữ liệu bộ phận EV (pin, mô-tơ, BMS, inverter, bộ sạc, phụ tùng...).
++ Gắn số seri phụ tùng với xe (VIN).
++ Quản lý chính sách bảo hành (thời hạn, phạm vi, điều kiện).
+b. Quản lý yêu cầu bảo hành
++ Tiếp nhận & phê duyệt yêu cầu từ trung tâm dịch vụ.
++ Theo dõi trạng thái claim: tiếp nhận → xác thực → xử lý → hoàn tất.
++ Quản lý chi phí bảo hành (hãng chi trả).
++ Tạo & quản lý chiến dịch recall/service campaign.
+c. Chuỗi cung ứng phụ tùng bảo hành
++ Quản lý tồn kho phụ tùng cho bảo hành.
++ Phân bổ phụ tùng thay thế cho trung tâm dịch vụ.
++ Cảnh báo thiếu hụt phụ tùng.
+d. Báo cáo & phân tích
++ Thống kê số lượng và tỷ lệ hỏng hóc theo model/phụ tùng/khu vực.
++ AI phân tích nguyên nhân lỗi phổ biến và dự báo chi phí bảo hành trong tương lai."

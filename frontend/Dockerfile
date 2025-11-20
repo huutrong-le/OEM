@@ -1,47 +1,37 @@
-# Stage 1: Dependencies
-FROM node:20-alpine AS deps
+# === Giai đoạn 1: Build (Cài đặt và Build) ===
+# (SỬA LỖI PHIÊN BẢN): Dùng Node.js 20 (thay vì 18)
+FROM node:20-alpine AS build
+
 WORKDIR /app
 
-# Copy package files
-COPY package.json package-lock.json* ./
+# Sao chép package.json và cài đặt dependency
+COPY package.json package-lock.json ./
+RUN npm install
 
-# Install dependencies
-RUN npm ci
-
-# Stage 2: Builder
-FROM node:20-alpine AS builder
-WORKDIR /app
-
-# Copy dependencies from deps stage
-COPY --from=deps /app/node_modules ./node_modules
+# Sao chép toàn bộ code và build
 COPY . .
+# (QUAN TRỌNG) Nhận API_URL từ docker-compose
+ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
 
-# Build the Next.js application
 RUN npm run build
 
-# Stage 3: Runner
-FROM node:20-alpine AS runner
+# === Giai đoạn 2: Run (Chạy Production) ===
+# (Dùng Node.js 20)
+FROM node:20-alpine
+
 WORKDIR /app
 
-ENV NODE_ENV=production
+# Sao chép các file build từ giai đoạn 1
+COPY --from=build /app/.next ./.next
+COPY --from=build /app/public ./public
+COPY --from=build /app/package.json .
+COPY --from=build /app/next.config.ts .
 
-# Create a non-root user
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-# Copy necessary files
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-
-# Change ownership
-RUN chown -R nextjs:nodejs /app
-
-USER nextjs
+# Cài đặt (chỉ) các dependency cần thiết cho production
+RUN npm install --omit=dev
 
 EXPOSE 3000
 
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-
-CMD ["node", "server.js"]
+# Lệnh chạy server (chế độ production)
+CMD ["npm", "start"]

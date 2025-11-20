@@ -1,9 +1,0 @@
-target/
-.git/
-.gitignore
-*.md
-.DS_Store
-.idea/
-.vscode/
-*.iml
-*.log

@@ -16,8 +16,8 @@ RUN mvn dependency:go-offline
 
 # Sao chép toàn bộ code source và build
 COPY src ./src
-# (FIX TEST): Skip compile and run test
-# (Fix 'package org.junit.jupiter.api does not exist')
+# (SỬA LỖI TEST): Bỏ qua cả compile và run test
+# (Sửa lỗi 'package org.junit.jupiter.api does not exist')
 RUN mvn package -Dmaven.test.skip=true -Dproject.build.sourceEncoding=UTF-8
 
 # === Giai đoạn 2: Run (Chạy) ===
