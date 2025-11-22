@@ -29,6 +29,18 @@ spring:
           predicates:
             - Path=/api/roles/**
 
+        # === Route cho Vehicle Service ===
+        - id: vehicle-service
+          uri: http://vehicle-service:8081
+          predicates:
+            - Path=/api/vehicles/**
+
+        # === Route cho Warranty Claim Service ===
+        - id: warranty-claim-service
+          uri: http://warranty-claim-service:8082
+          predicates:
+            - Path=/api/warranty-claims/**
+
       globalcors:
         cors-configurations:
           '[/**]': # Áp dụng cho mọi đường dẫn

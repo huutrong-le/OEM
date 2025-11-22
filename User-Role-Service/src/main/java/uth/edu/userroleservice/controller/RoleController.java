@@ -28,4 +28,14 @@ public class RoleController {
         List<Role> roles = roleRepository.findAll();
         return ResponseEntity.ok(roles);
     }
+
+    /**
+     * API PUBLIC để lấy danh sách roles cho form đăng ký/tạo user.
+     * Không yêu cầu authentication.
+     */
+    @GetMapping("/public")
+    public ResponseEntity<List<Role>> getPublicRoles() {
+        List<Role> roles = roleRepository.findAll();
+        return ResponseEntity.ok(roles);
+    }
 }

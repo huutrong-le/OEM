@@ -63,8 +63,8 @@ export default function UserManagementPage() {
   // (Lưu ý: Bạn CẦN tạo API này ở backend: GET /api/roles, bảo vệ bằng 'MANAGE_USERS')
   const fetchRoles = async () => {
     try {
-      // (1) Gọi API /api/roles thật
-      const response = await apiClient.get('/roles');
+      // (1) Gọi API public /api/roles/public (không cần auth)
+      const response = await apiClient.get('/roles/public');
       setRoles(response.data);
       
     } catch (error) {

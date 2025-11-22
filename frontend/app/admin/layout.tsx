@@ -2,16 +2,21 @@
 "use client"; // Cần cho "Log Out" và kiểm tra auth
 
 import { useAuth } from "../context/AuthContext";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { ReactNode, useEffect } from "react";
+import Link from "next/link";
 
 // (Đây là code HTML <aside>...</aside> từ file của bạn)
 function Sidebar() {
   const { user, logout } = useAuth(); // Lấy user và hàm logout
+  const pathname = usePathname(); // Lấy đường dẫn hiện tại
 
   // Lấy tên user hoặc email để hiển thị
   const displayName = user?.sub || "Admin"; // 'sub' là username
   const displayEmail = user?.email || "admin@evwarranty.com"; // (Bạn cần thêm email vào token nếu muốn)
+
+  // Helper function để check active link
+  const isActive = (path: string) => pathname === path;
 
   return (
     <aside className="flex flex-col w-64 bg-white dark:bg-gray-900/50 border-r border-gray-200 dark:border-gray-800 p-4 sticky top-0 h-screen">
@@ -23,16 +28,57 @@ function Sidebar() {
       </div>
       <div className="flex flex-col gap-4 mb-auto">
         <div className="flex flex-col gap-2">
-          {/* (Các link khác, bạn có thể dùng component <Link> của Next.js) */}
-          <a className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
-            <span className="material-symbols-outlined text-gray-600 dark:text-gray-400">dashboard</span>
-            <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Dashboard</p>
-          </a>
-          <a className="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary" href="/admin">
-            <span className="material-symbols-outlined !font-bold">group</span>
+          {/* Dashboard */}
+          <Link 
+            href="/admin" 
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+              isActive('/admin') 
+                ? 'bg-primary/10 dark:bg-primary/20 text-primary' 
+                : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+            }`}
+          >
+            <span className="material-symbols-outlined">dashboard</span>
+            <p className="text-sm font-medium">Dashboard</p>
+          </Link>
+
+          {/* User Management */}
+          <Link 
+            href="/admin/users" 
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+              isActive('/admin/users') 
+                ? 'bg-primary/10 dark:bg-primary/20 text-primary' 
+                : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+            }`}
+          >
+            <span className="material-symbols-outlined">group</span>
             <p className="text-sm font-medium">User Management</p>
-          </a>
-          {/* ... các link khác ... */}
+          </Link>
+
+          {/* Vehicle Management */}
+          <Link 
+            href="/admin/vehicles" 
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+              isActive('/admin/vehicles') 
+                ? 'bg-primary/10 dark:bg-primary/20 text-primary' 
+                : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+            }`}
+          >
+            <span className="material-symbols-outlined">directions_car</span>
+            <p className="text-sm font-medium">Vehicle Management</p>
+          </Link>
+
+          {/* Warranty Claims */}
+          <Link 
+            href="/admin/claims" 
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+              pathname?.startsWith('/admin/claims') 
+                ? 'bg-primary/10 dark:bg-primary/20 text-primary' 
+                : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+            }`}
+          >
+            <span className="material-symbols-outlined">description</span>
+            <p className="text-sm font-medium">Warranty Claims</p>
+          </Link>
         </div>
       </div>
       <div className="flex flex-col gap-1 border-t border-gray-200 dark:border-gray-800 pt-4">
